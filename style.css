@@ -112,6 +112,30 @@ img {
   line-height: 1.15;
 }
 
+.music {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+body:not(.playing) .music {
+  opacity: 0.35;
+}
+
+.corner {
+  position: absolute;
+  top: 1.2rem;
+  right: 1.2rem;
+  font-size: 7.6cqi;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
 .more-button {
   position: absolute;
   right: 0;

@@ -27,7 +27,7 @@ INTRO = [
     "매일 같은 [행동]{행동: 몸을 움직여 동작을 하거나 어떤 일을 함.}을 [반복]{반복: 같은 일을 되풀이함.}했습니다.",
     "하루도 빠짐없이 [사진]{사진: 물체의 형상을 감광막 위에 나타나도록 찍어 오랫동안 보존할 수 있게 만든 영상.}을 [찍고]{찍다: 어떤 대상을 카메라로 비추어 그 모습을 필름에 옮기다.},",
     "찍은 사진을 전부 컴퓨터로 옮긴 뒤",
-    "그중 마음에 드는 사진만 [골라]{고르다: 여럿 중에서 가려내거나 뽑다.} [보정](#photos)했습니다.",
+    "그중 마음에 드는 사진만 [골라]{고르다: 여럿 중에서 가려내거나 뽑다.} <button type=\"button\" class=\"music\">음악</button>을 들으며 [보정](#photos)했습니다.",
 ]
 MORE = []
 HEAD = """<!DOCTYPE html>
@@ -56,6 +56,68 @@ SCRIPT = """  <script>
     const last = steps.length - 1;
     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const colors = COLORS;
+    const counts = COUNTS;
+    const day = 0.5;
+    let audio;
+    let noise;
+    let master;
+    const corner = document.querySelector(".corner");
+    document.querySelectorAll(".music").forEach(button => button.addEventListener("click", () => {
+      if (!audio) return play();
+      master.gain.value = master.gain.value ? 0 : 1;
+      document.body.classList.toggle("playing", master.gain.value > 0);
+    }));
+    function envelope(node, at, gain, length) {
+      const amp = audio.createGain();
+      amp.gain.setValueAtTime(gain, at);
+      amp.gain.exponentialRampToValueAtTime(0.001, at + length);
+      node.connect(amp).connect(master);
+    }
+    function kick(at) {
+      const osc = audio.createOscillator();
+      osc.frequency.setValueAtTime(150, at);
+      osc.frequency.exponentialRampToValueAtTime(45, at + 0.15);
+      envelope(osc, at, 0.9, 0.5);
+      osc.start(at);
+      osc.stop(at + 0.5);
+    }
+    function pop(at) {
+      const burst = audio.createBufferSource();
+      const high = audio.createBiquadFilter();
+      burst.buffer = noise;
+      high.type = "highpass";
+      high.frequency.value = 2500;
+      burst.connect(high);
+      envelope(high, at, 0.3, 0.07);
+      burst.start(at);
+      const zip = audio.createOscillator();
+      zip.type = "square";
+      zip.frequency.setValueAtTime(3200, at);
+      zip.frequency.exponentialRampToValueAtTime(700, at + 0.05);
+      envelope(zip, at, 0.04, 0.05);
+      zip.start(at);
+      zip.stop(at + 0.06);
+    }
+    function play() {
+      if (audio) return;
+      audio = new AudioContext();
+      master = audio.createGain();
+      master.connect(audio.destination);
+      document.body.classList.add("playing");
+      noise = audio.createBuffer(1, audio.sampleRate / 10, audio.sampleRate);
+      noise.getChannelData(0).forEach((_, i, data) => data[i] = Math.random() * 2 - 1);
+      month(audio.currentTime + 0.1);
+    }
+    function month(start) {
+      counts.forEach((count, d) => {
+        const at = start + d * day;
+        kick(at);
+        for (let i = 0; i < count; i++) pop(at + i * day / count);
+      });
+      const next = start + counts.length * day;
+      setTimeout(() => month(next), (next - audio.currentTime - 1) * 1000);
+    }
+    document.addEventListener("click", play, { once: true });
     let at = -1;
     function flash() {
       if (!calm) document.body.animate({ opacity: [0.3, 0] }, { duration: 400, easing: "ease-out", pseudoElement: "::after" });
@@ -73,37 +135,37 @@ SCRIPT = """  <script>
       document.body.style.background = colors[at % colors.length];
       flash();
     }
-    function open() {
-      go(last);
-      intro.hidden = true;
-      photos.hidden = false;
-      fit();
-    }
     const intro = document.querySelector("#intro");
     const flow = document.querySelector(".flow");
     const photos = document.querySelector("#photos");
     const more = document.querySelector(".more-button");
     function fit() {
-      more.hidden = !photos.hidden || flow.scrollTop + flow.clientHeight >= flow.scrollHeight - 8;
+      more.hidden = intro.hidden || flow.scrollTop + flow.clientHeight >= flow.scrollHeight - 8;
     }
     more.addEventListener("click", () => flow.scrollBy({ top: flow.clientHeight * 0.8, behavior: calm ? "auto" : "smooth" }));
     flow.addEventListener("scroll", fit);
     addEventListener("resize", fit);
     document.fonts.ready.then(fit);
-    document.addEventListener("click", e => e.target.closest("a, .tip, #photos, button") || next());
+    document.addEventListener("click", e => e.target.closest("a, .tip, #photos, .day, button") || next());
     document.addEventListener("keydown", e => !e.target.closest("a, .tip, button") && [" ", "Enter", "ArrowRight"].includes(e.key) && next());
-    function read() {
+    const days = [...document.querySelectorAll(".day")];
+    function show(pane) {
       go(last);
-      photos.hidden = true;
-      intro.hidden = false;
+      [intro, photos, ...days].forEach(p => p.hidden = p !== pane);
+      corner.hidden = pane === intro;
+      if (pane.dataset.bg) document.body.style.background = pane.dataset.bg;
       fit();
     }
-    addEventListener("hashchange", () => {
-      if (location.hash === "#photos" && photos.hidden) { open(); flash(); }
-      if (location.hash === "#intro" && intro.hidden) { read(); flash(); }
-    });
-    if (location.hash === "#photos") open();
-    else if (location.hash === "#intro") read();
+    function route(animate) {
+      const hash = decodeURIComponent(location.hash.slice(1));
+      const pane = hash === "photos" ? photos : hash === "intro" ? intro : document.getElementById(`d${hash.slice(0, 6)}`);
+      if (!pane) return;
+      const moved = pane.hidden;
+      show(pane);
+      if (animate && moved) flash();
+    }
+    addEventListener("hashchange", () => route(true));
+    if (location.hash) route(false);
     else steps.forEach(step => step.hidden = true);
   </script>
 """
@@ -119,28 +181,17 @@ def is_edited(folder):
 
 
 def links(names, indent="      "):
-    return "\n".join(f'{indent}<li><a href="{quote(n)}/">{n}</a></li>' for n in names)
+    return "\n".join(f'{indent}<li><a href="#{n}">{n}</a></li>' for n in names)
 
 
-def page(title, crumbs, body, empty=False, after="", bg="#fff"):
-    root = crumbs[0][1]
-    path = f'<a href="{crumbs[1][1]}">…</a> / ' + "".join(f'<a href="{href}">{name}</a> / ' for name, href in crumbs[2:]) + title
-    content = f'<p class="note scroll">{EMPTY}</p>' if empty else body
-    return HEAD.format(title=title, root=root) + f"""
-<body class="home" style="background: {bg}">
-  <main>
-    <section class="screen" aria-label="{title}">
-      <div class="pane">
-        <nav class="deep">{path}</nav>
+def day_pane(date, items, bg):
+    content = f'''<ol class="shots scroll">
+{chr(10).join(li for li, _ in items)}
+        </ol>''' if items else f'<p class="note scroll">{EMPTY}</p>'
+    return f'''      <div id="d{date}" class="pane day" data-bg="{bg}" hidden>
+        <nav class="deep"><a href="#intro">…</a> / <a href="#photos">보정</a> / {date}</nav>
         {content}
-      </div>
-    </section>
-  </main>
-{after}
-</body>
-
-</html>
-"""
+      </div>'''
 
 
 def linked(line, start=0):
@@ -154,7 +205,9 @@ def linked(line, start=0):
     return re.sub(r"\[(.+?)\]\((.+?)\)", r'<a href="\2">\1</a>', line)
 
 
-def home(dates, colors):
+def home(days, colors):
+    dates = [date for date, _ in days]
+    counts = [len(items) for _, items in days]
     width = ADVANCE * len(COVER)
     letters = "\n".join(
         f'          <text x="{i * ADVANCE}" textLength="{ADVANCE}" lengthAdjust="spacingAndGlyphs" font-size="1000">{ch}</text>'
@@ -168,7 +221,8 @@ def home(dates, colors):
         <nav hidden><a href="./">사진찍기</a> / 설명</nav>
         <p class="flow scroll">{flow}</p>
       </div>
-      <button type="button" class="more-button" hidden>더보기</button>'''
+      <button type="button" class="more-button" hidden>더보기</button>
+      <button type="button" class="music corner" hidden>음악</button>'''
     return HEAD.format(title=COVER, root="") + f"""
 <body class="home">
   <main>
@@ -185,9 +239,11 @@ def home(dates, colors):
 {links(dates, "          ")}
         </ol>
       </div>
+{chr(10).join(day_pane(date, items, bg) for (date, items), bg in zip(days, colors))}
     </section>
   </main>
-{SCRIPT.replace("COLORS", str(colors))}</body>
+{chr(10).join(full for _, items in days for _, full in items)}
+{SCRIPT.replace("COLORS", str(colors)).replace("COUNTS", str(counts))}</body>
 
 </html>
 """
@@ -216,13 +272,13 @@ def convert(src, dest):
 
 def photo(date, name, stem, size):
     w, h = size
-    src = quote(f"{name}/{stem}.webp")
-    key = f"{name}-{stem}".replace(" ", "_")
+    src = quote(f"{date}/{name}/{stem}.webp")
+    key = f"{date}-{name}-{stem}".replace(" ", "_")
     return f"""          <li>
             <a href="#{key}"><img src="{src}" alt="{date} {name} {stem}" width="{w}" height="{h}" loading="lazy"></a>
             <div class="big" id="{key}">
               <div>
-                <a href="#"><img src="{src}" alt="" width="{w}" height="{h}" loading="lazy"></a>
+                <a href="#{date}"><img src="{src}" alt="" width="{w}" height="{h}" loading="lazy"></a>
                 <p>{stem} <a href="#{key}-full">크게</a></p>
               </div>
             </div>
@@ -290,14 +346,9 @@ def main():
         days.append((date, [item for name, src in subs for item in build_folder(date, src, name)]))
     hues = [hue_bins(sorted(f for f in (SITE / date).glob("*/*.webp") if not f.name.startswith("."))) for date, _ in days]
     colors = [PICKED.get(date, c) for (date, _), c in zip(days, day_colors(hues))]
-    for (date, items), bg in zip(days, colors):
-        (SITE / date).mkdir(exist_ok=True)
-        (SITE / date / "index.html").write_text(
-            page(date, [("사진찍기", "../"), ("설명", "../#intro"), ("보정", "../#photos")],
-                 f'''<ol class="shots scroll">
-{chr(10).join(li for li, _ in items)}
-        </ol>''', empty=not items, bg=bg, after="\n".join(full for _, full in items)))
-    (SITE / "index.html").write_text(home(dates, colors))
+    for date, _ in days:
+        (SITE / date / "index.html").unlink(missing_ok=True)
+    (SITE / "index.html").write_text(home(days, colors))
 
 
 if __name__ == "__main__":
