@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>사진찍기</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    (function(d) {
+      var config = {
+        kitId: 'ldi4viw',
+        scriptTimeout: 3000,
+        async: true
+      },
+      h=d.documentElement,t=setTimeout(function(){h.className=h.className.replace(/\bwf-loading\b/g,"")+" wf-inactive";},config.scriptTimeout),tk=d.createElement("script"),f=false,s=d.getElementsByTagName("script")[0],a;h.className+=" wf-loading";tk.src='https://use.typekit.net/'+config.kitId+'.js';tk.async=true;tk.onload=tk.onreadystatechange=function(){a=this.readyState;if(f||a&&a!="complete"&&a!="loaded")return;f=true;clearTimeout(t);try{Typekit.load(config)}catch(e){}};s.parentNode.insertBefore(tk,s)
+    })(document);
+  </script>
+</head>
+
+<body class="home">
+  <main>
+    <section class="screen talk" aria-label="소개">
+      <h1 class="cover" aria-label="사진찍기">
+        <svg viewBox="0 -767 3460 892" preserveAspectRatio="none" aria-hidden="true">
+          <text x="0" textLength="865" lengthAdjust="spacingAndGlyphs" font-size="1000">사</text>
+          <text x="865" textLength="865" lengthAdjust="spacingAndGlyphs" font-size="1000">진</text>
+          <text x="1730" textLength="865" lengthAdjust="spacingAndGlyphs" font-size="1000">찍</text>
+          <text x="2595" textLength="865" lengthAdjust="spacingAndGlyphs" font-size="1000">기</text>
+        </svg>
+      </h1>
+      <div id="intro" class="pane">
+        <nav hidden><a href="./">사진찍기</a> / 설명</nav>
+        <p class="flow scroll"><span class="step">저는 <span class="tip" tabindex="0" style="--tip: #ff2e93; --tip-text: #fff">30일동안<span role="tooltip">1104~1204까지 진행한 프로젝트이다.</span></span> </span><span class="step">매일 같은 <span class="tip" tabindex="0" style="--tip: #ffe600; --tip-text: #000">행동<span role="tooltip">행동: 몸을 움직여 동작을 하거나 어떤 일을 함.</span></span>을 <span class="tip" tabindex="0" style="--tip: #c6ff00; --tip-text: #000">반복<span role="tooltip">반복: 같은 일을 되풀이함.</span></span>했습니다. </span><span class="step">하루도 빠짐없이 <span class="tip" tabindex="0" style="--tip: #7fd4ff; --tip-text: #000">사진<span role="tooltip">사진: 물체의 형상을 감광막 위에 나타나도록 찍어 오랫동안 보존할 수 있게 만든 영상.</span></span>을 <span class="tip" tabindex="0" style="--tip: #ff9a3c; --tip-text: #000">찍고<span role="tooltip">찍다: 어떤 대상을 카메라로 비추어 그 모습을 필름에 옮기다.</span></span>, </span><span class="step">찍은 사진을 전부 컴퓨터로 옮긴 뒤 </span><span class="step">그중 마음에 드는 사진만 골라 <a href="#photos">보정</a>했습니다. </span></p>
+      </div>
+      <button type="button" class="more-button" hidden>더보기</button>
+      <div id="photos" class="pane" hidden>
+        <nav><a href="./">사진찍기</a> / <a href="#intro">설명</a> / 보정</nav>
+        <ol class="folders scroll">
+          <li><a href="261104/">261104</a></li>
+          <li><a href="261105/">261105</a></li>
+          <li><a href="261106/">261106</a></li>
+          <li><a href="261107/">261107</a></li>
+          <li><a href="261108/">261108</a></li>
+          <li><a href="261109/">261109</a></li>
+          <li><a href="261110/">261110</a></li>
+          <li><a href="261111/">261111</a></li>
+          <li><a href="261112/">261112</a></li>
+          <li><a href="261113/">261113</a></li>
+          <li><a href="261114/">261114</a></li>
+          <li><a href="261115/">261115</a></li>
+          <li><a href="261116/">261116</a></li>
+          <li><a href="261117/">261117</a></li>
+          <li><a href="261118/">261118</a></li>
+          <li><a href="261119/">261119</a></li>
+          <li><a href="261120/">261120</a></li>
+          <li><a href="261121/">261121</a></li>
+          <li><a href="261122/">261122</a></li>
+          <li><a href="261123/">261123</a></li>
+          <li><a href="261124/">261124</a></li>
+          <li><a href="261125/">261125</a></li>
+          <li><a href="261126/">261126</a></li>
+          <li><a href="261127/">261127</a></li>
+          <li><a href="261128/">261128</a></li>
+          <li><a href="261129/">261129</a></li>
+          <li><a href="261130/">261130</a></li>
+          <li><a href="261201/">261201</a></li>
+          <li><a href="261202/">261202</a></li>
+          <li><a href="261203/">261203</a></li>
+          <li><a href="261204/">261204</a></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+  <script>
+    const cover = document.querySelector(".cover");
+    const steps = [...document.querySelectorAll(".step")];
+    const last = steps.length - 1;
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const colors = ['#acf725', '#25abf7', '#25a0f7', '#e2f725', '#77f725', '#eeeeee', '#f78025', '#eeeeee', '#e0f725', '#daf725', '#f72539', '#acf725', '#256ef7', '#eeeeee', '#f74925', '#f7a325', '#f7d225', '#f74c25', '#f7d925', '#f7aa25', '#1f2d7a', '#e4f725', '#257df7', '#25f7e2', '#4caf2a', '#f74725', '#000000', '#ffc2e2', '#25a3f7', '#f72540', '#f74825'];
+    let at = -1;
+    function flash() {
+      if (!calm) document.body.animate({ opacity: [0.3, 0] }, { duration: 400, easing: "ease-out", pseudoElement: "::after" });
+    }
+    function go(to) {
+      at = Math.max(at, to);
+      cover.hidden = true;
+      intro.querySelector("nav").hidden = false;
+      steps.forEach((step, i) => step.hidden = i > at);
+      fit();
+    }
+    function next() {
+      if (at === last) return;
+      go(at + 1);
+      document.body.style.background = colors[at % colors.length];
+      flash();
+    }
+    function open() {
+      go(last);
+      intro.hidden = true;
+      photos.hidden = false;
+      fit();
+    }
+    const intro = document.querySelector("#intro");
+    const flow = document.querySelector(".flow");
+    const photos = document.querySelector("#photos");
+    const more = document.querySelector(".more-button");
+    function fit() {
+      more.hidden = !photos.hidden || flow.scrollTop + flow.clientHeight >= flow.scrollHeight - 8;
+    }
+    more.addEventListener("click", () => flow.scrollBy({ top: flow.clientHeight * 0.8, behavior: calm ? "auto" : "smooth" }));
+    flow.addEventListener("scroll", fit);
+    addEventListener("resize", fit);
+    document.fonts.ready.then(fit);
+    document.addEventListener("click", e => e.target.closest("a, .tip, #photos, button") || next());
+    document.addEventListener("keydown", e => !e.target.closest("a, .tip, button") && [" ", "Enter", "ArrowRight"].includes(e.key) && next());
+    function read() {
+      go(last);
+      photos.hidden = true;
+      intro.hidden = false;
+      fit();
+    }
+    addEventListener("hashchange", () => {
+      if (location.hash === "#photos" && photos.hidden) { open(); flash(); }
+      if (location.hash === "#intro" && intro.hidden) { read(); flash(); }
+    });
+    if (location.hash === "#photos") open();
+    else if (location.hash === "#intro") read();
+    else steps.forEach(step => step.hidden = true);
+  </script>
+</body>
+
+</html>
