@@ -227,6 +227,11 @@ body:not(.playing) .music {
   line-height: 1.2;
 }
 
+.big p span {
+  display: flex;
+  gap: 1em;
+}
+
 .full {
   display: none;
   position: fixed;
@@ -241,9 +246,19 @@ body:not(.playing) .music {
 }
 
 .full img {
+  display: block;
   width: auto;
   max-width: min(48rem, 100vw - 2rem);
-  max-height: calc(100dvh - 4rem);
+  max-height: calc(100dvh - 6rem);
+}
+
+.full p {
+  display: flex;
+  justify-content: space-between;
+  margin: 0.4rem 0 0;
+  color: #fff;
+  font-size: 0.8rem;
+  mix-blend-mode: difference;
 }
 
 .tip {
