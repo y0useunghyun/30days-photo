@@ -279,13 +279,13 @@ def photo(date, name, stem, size):
             <div class="big" id="{key}">
               <div>
                 <a href="#{date}"><img src="{src}" alt="" width="{w}" height="{h}" loading="lazy"></a>
-                <p>{stem} <span><a href="#{date}">뒤로</a> <a href="#{key}-full">크게</a></span></p>
+                <p><a href="#{date}">뒤로</a> <span>{stem}</span> <a href="#{key}-full">크게</a></p>
               </div>
             </div>
           </li>""", f'''  <div class="full" id="{key}-full">
     <div>
       <a href="#{key}"><img src="{src}" alt="{date} {name} {stem}" width="{w}" height="{h}" loading="lazy"></a>
-      <p>{stem} <a href="#{key}">뒤로</a></p>
+      <p><a href="#{key}">뒤로</a> <span>{stem}</span></p>
     </div>
   </div>'''
 

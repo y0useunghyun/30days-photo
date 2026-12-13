@@ -219,17 +219,17 @@ body:not(.playing) .music {
   object-fit: contain;
 }
 
-.big p {
-  display: flex;
-  justify-content: space-between;
+.big p,
+.full p {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   margin: 0.3em 0 0;
   font-size: 3.6cqi;
   line-height: 1.2;
 }
 
-.big p span {
-  display: flex;
-  gap: 1em;
+.big p a:last-child {
+  justify-self: end;
 }
 
 .full {
@@ -253,8 +253,6 @@ body:not(.playing) .music {
 }
 
 .full p {
-  display: flex;
-  justify-content: space-between;
   margin: 0.4rem 0 0;
   color: #fff;
   font-size: 0.8rem;
